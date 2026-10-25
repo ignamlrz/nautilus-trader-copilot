@@ -18,8 +18,8 @@ references for NautilusTrader APIs, implementation details, and evidence.
 
 ## Install
 
-After the marketplace manifest and `plugin/` directory are available on the
-default branch of
+After the marketplace manifest and
+`plugins/nautilus-trader-skills/` package are available on the default branch of
 [`ignamlrz/nautilus-trader-copilot`](https://github.com/ignamlrz/nautilus-trader-copilot),
 register the marketplace and install the plugin:
 
@@ -30,7 +30,8 @@ copilot plugin list
 ```
 
 The first command registers the catalog; the second installs the plugin.
-The marketplace entry points to `./plugin`, relative to the repository root.
+The marketplace entry points to `./plugins/nautilus-trader-skills`, relative to
+the repository root.
 
 Direct repository installs are deprecated. If you already installed from
 `ignamlrz/nautilus-trader-copilot:plugin`, first register the marketplace and
@@ -99,7 +100,7 @@ service configuration, or trading activity.
 
 With Copilot CLI 1.0.103, plugin installation exposed the skills, but did not
 automatically show the packaged navigator/driver rule. Follow the
-[rule-loading instructions](plugin/README.md#load-without-global-installation)
+[rule-loading instructions](plugins/nautilus-trader-skills/README.md#load-without-global-installation)
 and use the installed plugin path. `copilot skill list --json` reports skill
 paths; go up from `skills/nautilus-backlog` to find the plugin root. Check
 `copilot instruction list --json` to confirm the rule is loaded. Preserve any
@@ -108,7 +109,7 @@ other configured instruction directories.
 ## Update
 
 After publishing changes to the default branch, keep the version in
-`plugin/plugin.json` and the plugin entry in
+`plugins/nautilus-trader-skills/plugin.json` and the plugin entry in
 `.github/plugin/marketplace.json` synchronized. Then refresh the catalog and
 update the installed plugin:
 
@@ -127,7 +128,8 @@ and refresh it if needed.
 
 This package documents NautilusTrader v2 only. Its API references are tied to
 the source revision, implementation, examples, and tests recorded in
-[provenance and revision notes](plugin/references/provenance.md). The local
+[provenance and revision notes](plugins/nautilus-trader-skills/references/provenance.md).
+The local
 `nautilus_trader/` checkout is research material; it is not required in projects
 that use the plugin and is not modified by it.
 
@@ -136,4 +138,5 @@ that use the plugin and is not modified by it.
 The package contains three process skills, instructions, and technical
 references. It does not include trading strategies, NautilusTrader itself, or
 test infrastructure. Its license has not yet been selected; review the
-[package notices](plugin/THIRD_PARTY_NOTICES.md) before redistribution.
+[package notices](plugins/nautilus-trader-skills/THIRD_PARTY_NOTICES.md) before
+redistribution.

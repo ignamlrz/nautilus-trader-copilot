@@ -55,8 +55,9 @@ not a security mechanism and do not replace reviewing actions.
 
 Use the **`nautilus-trader-copilot` marketplace** to install
 **`nautilus-trader-skills`**. The following requires the repository-root
-`.github/plugin/marketplace.json` and this entire plugin directory to be
-published on the default branch of `ignamlrz/nautilus-trader-copilot`:
+`.github/plugin/marketplace.json` and this package directory,
+`plugins/nautilus-trader-skills/`, to be published on the default branch of
+`ignamlrz/nautilus-trader-copilot`:
 
 ```bash
 copilot plugin marketplace add ignamlrz/nautilus-trader-copilot
@@ -65,8 +66,8 @@ copilot plugin list
 ```
 
 The first command registers the catalog; the second installs the plugin.
-The marketplace entry's `source` is `./plugin`, relative to the repository
-root, not to the marketplace manifest.
+The marketplace entry's `source` is `./plugins/nautilus-trader-skills`,
+relative to the repository root, not to the marketplace manifest.
 
 Keep this entire directory, including references, the rule, and notices;
 copying only one skill breaks its links. Check rule loading with your version

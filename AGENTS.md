@@ -1,6 +1,6 @@
 # Library maintenance
 
-Read and follow the [navigator/driver contract](plugin/com.github.copilot/rules/navigator-driver.instructions.md).
+Read and follow the [navigator/driver contract](plugins/nautilus-trader-skills/com.github.copilot/rules/navigator-driver.instructions.md).
 The user decides scope and approach; do not fill in missing decisions.
 
 - Keep only the three process skills unless authorized to expand them.
@@ -13,5 +13,5 @@ The user decides scope and approach; do not fill in missing decisions.
 - Do not commit or publish unless requested.
 
 Before changing a documented API, consult
-[provenance](plugin/references/provenance.md) and
-[validation](plugin/references/validation.md).
+[provenance](plugins/nautilus-trader-skills/references/provenance.md) and
+[validation](plugins/nautilus-trader-skills/references/validation.md).
