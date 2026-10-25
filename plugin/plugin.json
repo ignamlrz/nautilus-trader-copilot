@@ -1,0 +1,7 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "nautilus-trader-skills",
+  "version": "0.1.0",
+  "description": "Backlog, vertical stories, and user-guided pair programming for NautilusTrader v2.",
+  "keywords": ["nautilustrader", "python", "tdd", "pair-programming"]
+}
