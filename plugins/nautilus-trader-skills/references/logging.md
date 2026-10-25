@@ -1,0 +1,79 @@
+# Logging: component output and runtime configuration
+
+Guide for Python v2 components and engine/node logging configuration. Source:
+[logging.md at the reference revision](https://github.com/nautechsystems/nautilus_trader/blob/224ed24dbc1e98f4779a93592a7c7c8e49fafd85/docs/concepts/logging.md),
+the [common stubs](https://github.com/nautechsystems/nautilus_trader/blob/224ed24dbc1e98f4779a93592a7c7c8e49fafd85/python/nautilus_trader/common/__init__.pyi),
+and [config exports](https://github.com/nautechsystems/nautilus_trader/blob/224ed24dbc1e98f4779a93592a7c7c8e49fafd85/python/nautilus_trader/config/__init__.pyi).
+Evidence is **source read**; signatures were not introspected on the wheel
+and no tests were run for this reference. See [provenance](provenance.md)
+and [validation](validation.md).
+
+## Component logging
+
+Actors and strategies use their component logger (for example, `self.log`)
+for operational messages. The platform also logs Python and Nautilus
+component events. Use the chosen component's public logger rather than
+creating a separate global logger without an approved need.
+
+`LogLevel` includes `OFF`, `TRACE`, `DEBUG`, `INFO`, `WARNING`, and `ERROR`.
+Choose a level that matches the message; do not use high-volume levels for
+every market event by default.
+
+Never put credentials, API keys, secret-bearing config values, or other
+sensitive material in log messages. Do not assume config representations
+redact secrets; see [configuration](configuration.md).
+
+## Engine and node output
+
+`LoggerConfig` configures stdout/stderr and file output. It can also specify
+component-level filters. `FileWriterConfig` describes the file directory,
+name, format, and rotation. The config types are exported by
+`nautilus_trader.config`; `LogLevel` is exported by
+`nautilus_trader.common`.
+
+```python
+from nautilus_trader.common import LogLevel
+from nautilus_trader.config import FileWriterConfig, LoggerConfig
+
+logging = LoggerConfig(
+    stdout_level=LogLevel.INFO,
+    fileout_level=LogLevel.DEBUG,
+    component_levels={"Portfolio": "INFO"},
+    file_config=FileWriterConfig(file_format="json"),
+)
+```
+
+This fragment only constructs logging settings. Pass them through the
+selected `BacktestEngineConfig` or `LiveNodeConfig` field only after checking
+that runtime's pinned signature. Do not copy a live configuration into a
+backtest or vice versa without verifying the target config.
+
+File logging can prevent startup if the configured path cannot be created or
+opened. The logging worker flushes periodically; a sudden process exit can
+lose buffered or queued messages. Rotation and retention settings have
+specific semantics; use the pinned logging guide before choosing them.
+
+## Callback errors and direct initialization
+
+Python callback exceptions are reported with tracebacks. For the event
+callbacks documented upstream, the exception interrupts that invocation but
+does not roll back earlier work; the runtime continues dispatching by
+default. `shutdown_on_error` is a separate backtest/live config choice and
+must be explicitly decided by the navigator.
+
+Standalone uses of `Logger` require direct logging initialization and keeping
+the returned `LogGuard` alive. Engine and node instances manage logging
+internally. Do not initialize another process-global logger just to write
+from an actor or strategy.
+
+`NAUTILUS_LOG` and Rust `tracing` configuration are outside this Python
+component guide. Consult the pinned logging reference and ask before adding
+environment-level logging policy.
+
+## Evidence limits
+
+The example is grounded in the pinned documentation and stub exports; it was
+not executed. The mutable `/latest/` documentation may describe a different
+revision. Verify any field, callback behavior, file output, and shutdown
+behavior in the consumer project on its selected v2 runtime.
+

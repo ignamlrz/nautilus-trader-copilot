@@ -14,9 +14,11 @@ that, one cycle is the default, not a complete unattended implementation.
 
 The references provide bounded, verifiable knowledge, not a guarantee of
 complete API coverage. [Architecture](references/architecture.md) guides
-backlog/story; pair consults testing, actors/strategies, controllers,
-indicators, and native plugin limits. No agents or separate technical skills
-are included.
+backlog/story, which also consult the
+[instrument index](references/instruments/README.md) when relevant; pair
+consults testing, actors/strategies, messaging, cache, configuration, logging,
+backtesting, instrument types, controllers, indicators, and native plugin
+limits. No agents or separate technical skills are included.
 
 ## Load without global installation
 
@@ -127,8 +129,10 @@ The library's own license still needs to be decided before publication. See
 
 ## Revision and dependencies
 
-Source: commit `2aae16233e8a9420bfe34f47c95fab548f2be171`, declared version
-`2.0.0rc8`; compared against a dev wheel built from that commit.
+Source: commit `224ed24dbc1e98f4779a93592a7c7c8e49fafd85`, declared version
+`2.0.0rc8`. The comparison wheel was built from the prior source commit
+`2aae16233e8a9420bfe34f47c95fab548f2be171`; it does not validate the current
+source revision.
 [Provenance, SHA256, and discrepancies](references/provenance.md).
 
 The skills do not require the `nautilus_trader/` checkout. Linked official

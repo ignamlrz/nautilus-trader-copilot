@@ -14,9 +14,14 @@ Work only on the story selected by the user. Do not select the next one.
 - [Architecture](../../references/architecture.md).
 - [Revision and evidence](../../references/provenance.md).
 - [Procedure and format](references/workflow.md).
+- [Instrument types](../../references/instruments/README.md) when the
+  selected story depends on a particular instrument or its constraints.
 
 Consult the technical reference listed in the architecture map only when a
 capability or limit affects the criteria or approach. Do not load the entire catalog.
+Use the architecture's Python-facing component boundaries to understand the
+approved behavior; Rust internals are not default acceptance criteria or an
+implementation choice. Ask before assuming a native Rust change is required.
 
 ## Preliminary questions
 

@@ -1,7 +1,7 @@
 # Python testing: choose evidence that proves the requirement
 
-Based on the [testing guide](https://github.com/nautechsystems/nautilus_trader/blob/2aae16233e8a9420bfe34f47c95fab548f2be171/docs/developer_guide/testing.md#L1-L220)
-and [Python guide](https://github.com/nautechsystems/nautilus_trader/blob/2aae16233e8a9420bfe34f47c95fab548f2be171/docs/developer_guide/python.md).
+Based on the [testing guide](https://github.com/nautechsystems/nautilus_trader/blob/224ed24dbc1e98f4779a93592a7c7c8e49fafd85/docs/developer_guide/testing.md#L1-L220)
+and [Python guide](https://github.com/nautechsystems/nautilus_trader/blob/224ed24dbc1e98f4779a93592a7c7c8e49fafd85/docs/developer_guide/python.md).
 Consult [provenance](provenance.md) before interpreting the examples.
 
 ## Test level
@@ -30,10 +30,10 @@ property testing, fuzzing, or distributed infrastructure without a concrete need
 6. Implement the minimum, check for green and affected regressions, then stop.
 
 When using `BacktestEngine`, `add_actor`, `add_strategy`, `run`, `reset`, and
-`dispose` are methods verified in the reference wheel. Do not invent that
-`BacktestEngine()` without configuration is supported: the constructor in this
-revision receives `BacktestEngineConfig`.
-Bindings: [engine.rs](https://github.com/nautechsystems/nautilus_trader/blob/2aae16233e8a9420bfe34f47c95fab548f2be171/crates/backtest/src/python/engine.rs#L109-L127).
+`dispose` are methods verified in the previous revision's wheel. Do not invent
+that `BacktestEngine()` without configuration is supported: the constructor in
+this revision receives `BacktestEngineConfig`.
+Bindings: [engine.rs](https://github.com/nautechsystems/nautilus_trader/blob/224ed24dbc1e98f4779a93592a7c7c8e49fafd85/crates/backtest/src/python/engine.rs#L109-L127).
 
 Use `try/finally` to clean up created resources; do not silence errors. The
 decision to reset, cancel, or continue after failure belongs to the contract
@@ -41,18 +41,18 @@ and the navigator, not a universal template.
 
 ## Fixtures that actually exist
 
-The [internal fixtures](https://github.com/nautechsystems/nautilus_trader/blob/2aae16233e8a9420bfe34f47c95fab548f2be171/python/tests/conftest.py)
+The [internal fixtures](https://github.com/nautechsystems/nautilus_trader/blob/224ed24dbc1e98f4779a93592a7c7c8e49fafd85/python/tests/conftest.py)
 maintain a logging guard during the session, provide IDs, and clean up where
 appropriate. Do not copy the entire conftest into the consumer project.
 
 `tests.providers` and `tests.stubs` are checkout imports, not consumer
 dependencies. Some providers come from
-[nautilus_trader.testkit.providers](https://github.com/nautechsystems/nautilus_trader/blob/2aae16233e8a9420bfe34f47c95fab548f2be171/python/tests/providers.py#L15-L37).
+[nautilus_trader.testkit.providers](https://github.com/nautechsystems/nautilus_trader/blob/224ed24dbc1e98f4779a93592a7c7c8e49fafd85/python/tests/providers.py#L15-L37).
 If using the distributed testkit, verify the specific symbol and whether it
 requires external datasets. Do not assume it includes all upstream fixtures.
 
 Some tests read Rust files through checkout paths:
-[test_python_handlers.py](https://github.com/nautechsystems/nautilus_trader/blob/2aae16233e8a9420bfe34f47c95fab548f2be171/python/tests/unit/indicators/test_python_handlers.py).
+[test_python_handlers.py](https://github.com/nautechsystems/nautilus_trader/blob/224ed24dbc1e98f4779a93592a7c7c8e49fafd85/python/tests/unit/indicators/test_python_handlers.py).
 These are research checks, not portable consumer examples.
 
 ## Global state and errors

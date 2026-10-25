@@ -12,9 +12,13 @@ Invoking this skill does not authorize the story or pair phases.
 
 ## Required reading
 
-- [Architecture and limits](../../references/architecture.md): general overview.
+- [Architecture and limits](../../references/architecture.md): Python
+  composition and public component boundaries; Rust is runtime context, not
+  a default implementation choice.
 - [Revision and evidence](../../references/provenance.md): verify v2.
 - [Procedure and format](references/workflow.md): output for this phase.
+- [Instrument types](../../references/instruments/README.md) when the
+  requested asset, contract, venue, or instrument precision is relevant.
 
 Do not load implementation references unless there is a specific feasibility
 question. A Nautilus capability is not a user requirement.
@@ -35,7 +39,9 @@ Ask about anything missing, one specific question at a time:
 
 1. Separate confirmed decisions, questions, and proposals. Resolve questions
    with the user before presenting the backlog as ready.
-2. Use the architecture to identify limits and questions, not to impose layers.
+2. Use the architecture to understand the Python-facing system and identify
+   questions, not to impose layers or translate internal Rust components into
+   story requirements.
 3. Propose a small number of vertical slices with observable value. Do not
    create stories per file, actor, indicator, or engine; each story should
    include what is needed end-to-end.

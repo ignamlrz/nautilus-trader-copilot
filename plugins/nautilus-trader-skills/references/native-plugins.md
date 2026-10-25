@@ -6,7 +6,7 @@ This reference does not authorize generating Rust or promise an executable host.
 
 ## Known contract
 
-The [local guide](https://github.com/nautechsystems/nautilus_trader/blob/2aae16233e8a9420bfe34f47c95fab548f2be171/docs/developer_guide/plugins.md)
+The [local guide](https://github.com/nautechsystems/nautilus_trader/blob/224ed24dbc1e98f4779a93592a7c7c8e49fafd85/docs/developer_guide/plugins.md)
 and the [consulted website](https://nautilustrader.io/docs/latest/developer_guide/plugins/)
 agree: `nautilus-plugin` defines artifact identity and primitives, not
 loading/registration/execution. The loading host belongs to an internal
@@ -21,8 +21,8 @@ Python objects or a stable Rust ABI.
 
 | Source | Checks | Does not demonstrate |
 | --- | --- | --- |
-| [manifest.rs:295-430](https://github.com/nautechsystems/nautilus_trader/blob/2aae16233e8a9420bfe34f47c95fab548f2be171/crates/plugin/src/manifest.rs#L295-L430) | Validation and rejection of incompatible ABI, schema, strings, or precision | End-to-end loading and execution |
-| [test_live_configs.py:107-129](https://github.com/nautechsystems/nautilus_trader/blob/2aae16233e8a9420bfe34f47c95fab548f2be171/python/tests/unit/live/test_live_configs.py#L107-L129) | Readback of `PluginConfig(path, type_name, config, sha256)` | Library existence, effective verification of that hash, or host availability |
+| [manifest.rs:295-430](https://github.com/nautechsystems/nautilus_trader/blob/224ed24dbc1e98f4779a93592a7c7c8e49fafd85/crates/plugin/src/manifest.rs#L295-L430) | Validation and rejection of incompatible ABI, schema, strings, or precision | End-to-end loading and execution |
+| [test_live_configs.py:107-129](https://github.com/nautechsystems/nautilus_trader/blob/224ed24dbc1e98f4779a93592a7c7c8e49fafd85/python/tests/unit/live/test_live_configs.py#L107-L129) | Readback of `PluginConfig(path, type_name, config, sha256)` | Library existence, effective verification of that hash, or host availability |
 
 The public config is imported from `nautilus_trader.live`. Do not reuse the
 example path `target/debug/...` as though it exists in a consumer project.

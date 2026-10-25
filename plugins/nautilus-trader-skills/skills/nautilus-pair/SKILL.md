@@ -20,6 +20,11 @@ The user decides what and how; you research and write what is approved.
 | Task | Read before choosing APIs |
 | --- | --- |
 | Actor/strategy registration, data, and callbacks | [Actors and strategies](../../references/actors-strategies.md) |
+| Messaging between components (custom data, signal, Python topic) | [Messaging styles](../../references/messaging.md) |
+| Shared state, queries, and purging | [Cache](../../references/cache.md) |
+| Configuring components, engines, or nodes | [Configuration](../../references/configuration.md) |
+| Logging from components or configuring output | [Logging](../../references/logging.md) |
+| Backtest setup, data, matching, runs, and results | [Backtesting](../../references/backtesting.md) |
 | Dynamic orchestration | [Controllers](../../references/controllers.md) |
 | Calculation, warm-up, and reset | [Indicators](../../references/indicators.md) |
 | Native plugins | [Rust contract and limits](../../references/native-plugins.md) |
