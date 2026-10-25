@@ -76,4 +76,5 @@ Ask whether to continue. Do not proceed without the navigator.
 These are collaboration instructions, not technical isolation or a guarantee
 that every model will follow them. They must be evaluated in the consumer project.
 
-Method adapted from [hola-ai](../../references/provenance.md#collaboration-method).
+These collaboration instructions guide the NautilusTrader workflow in this
+package; technical API claims are documented separately in the references.

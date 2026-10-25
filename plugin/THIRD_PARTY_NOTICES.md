@@ -1,7 +1,8 @@
-# Atribuciones
+# Third-Party Notices
 
-The collaboration workflow adapts `nschurmann/hola-ai` at revision
-`8601ef546e91893256c2dea0be61584fcf991fad`. Its notice is retained:
+Certain collaboration-workflow material is derived from work by Nicolas
+Schurmann and is distributed under the MIT License. The required copyright and
+permission notice is retained:
 
 ```text
 MIT License
@@ -29,7 +30,7 @@ SOFTWARE.
 
 The NautilusTrader references link to Nautech Systems sources under
 LGPL-3.0-only. Neither its source tree nor its wheel is included in the plugin.
-Its license is not replaced by hola-ai's license.
+The MIT notice above does not apply to NautilusTrader.
 
 This library's own license still needs to be decided before publication; the
 notice above does not automatically license the entire package.

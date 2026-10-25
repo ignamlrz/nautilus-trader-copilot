@@ -77,21 +77,6 @@ URLs; `/latest/` is supplemental, never an immutable reference.
   loading through `COPILOT_CUSTOM_INSTRUCTIONS_DIRS` was verified. See
   [installation](../README.md). Do not assume automatic loading.
 
-## Collaboration method
-
-Adapted from **hola-ai**, Nicolas Schurmann, MIT:
-revision `8601ef546e91893256c2dea0be61584fcf991fad`.
-
-- [README](https://github.com/nschurmann/hola-ai/blob/8601ef546e91893256c2dea0be61584fcf991fad/README.md).
-- [Backlog](https://github.com/nschurmann/hola-ai/blob/8601ef546e91893256c2dea0be61584fcf991fad/skills/backlog/SKILL.md).
-- [Story](https://github.com/nschurmann/hola-ai/blob/8601ef546e91893256c2dea0be61584fcf991fad/skills/story/SKILL.md).
-- [Pair](https://github.com/nschurmann/hola-ai/blob/8601ef546e91893256c2dea0be61584fcf991fad/skills/pair/SKILL.md).
-
-The [MIT notice](../THIRD_PARTY_NOTICES.md) is retained.
-The adaptations are v2 references, Python/Rust separation, evidence, and
-Copilot loading validation; they do not authorize the AI to make navigator
-decisions.
-
 ## Consumer and maintenance dependencies
 
 Consumer: the complete plugin, Copilot CLI, Python project, and verified v2

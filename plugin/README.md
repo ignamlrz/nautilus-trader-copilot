@@ -53,12 +53,73 @@ not a security mechanism and do not replace reviewing actions.
 
 ## Installation and distribution
 
-Official documentation supports `copilot plugin install ./plugin` and
-subdirectory packages such as `OWNER/REPO:plugin`. This library has not been
-persistently installed or published. To distribute it, keep this entire
-directory, including references, the rule, and notices; copying only one skill
-breaks its links. Check rule loading with your version and installed path;
-installation alone is not considered sufficient in the tested CLI.
+Use the **`nautilus-trader-copilot` marketplace** to install
+**`nautilus-trader-skills`**. The following requires the repository-root
+`.github/plugin/marketplace.json` and this entire plugin directory to be
+published on the default branch of `ignamlrz/nautilus-trader-copilot`:
+
+```bash
+copilot plugin marketplace add ignamlrz/nautilus-trader-copilot
+copilot plugin install nautilus-trader-skills@nautilus-trader-copilot
+copilot plugin list
+```
+
+The first command registers the catalog; the second installs the plugin.
+The marketplace entry's `source` is `./plugin`, relative to the repository
+root, not to the marketplace manifest.
+
+Keep this entire directory, including references, the rule, and notices;
+copying only one skill breaks its links. Check rule loading with your version
+and installed path; installation alone is not sufficient in the observed CLI.
+For an installed plugin, `copilot skill list --json` reports skill paths:
+go up from `skills/nautilus-backlog` to find the plugin root, then follow the
+[explicit rule setup](#load-without-global-installation) using that directory.
+Preserve other configured instruction directories. Start a new Copilot session
+in your consumer project and invoke the three skills explicitly.
+
+### Migrate from a direct installation
+
+Direct repository installs are deprecated. If you previously installed from
+`ignamlrz/nautilus-trader-copilot:plugin`, register the published marketplace
+as above and check availability **before uninstalling anything**:
+
+```bash
+copilot plugin marketplace browse nautilus-trader-copilot
+```
+
+If it was already registered, refresh it first with
+`copilot plugin marketplace update nautilus-trader-copilot`.
+Keep the current installation if the catalog cannot be loaded or the plugin
+is not listed. Once it is available, replace only the old direct installation:
+
+```bash
+copilot plugin uninstall nautilus-trader-skills
+copilot plugin install nautilus-trader-skills@nautilus-trader-copilot
+copilot plugin list
+```
+
+Changing the update command alone does not migrate the installation source.
+Recheck skill paths and any explicit rule-directory setting after migration.
+Local `--plugin-dir` loading above remains a development option; it is not
+the deprecated persistent direct-install workflow.
+
+### Update a marketplace installation
+
+```bash
+copilot plugin marketplace update nautilus-trader-copilot
+copilot plugin update nautilus-trader-skills@nautilus-trader-copilot
+copilot plugin list
+```
+
+Refresh the catalog first, then update the installed plugin. Neither command
+publishes your local changes. Maintainers must keep `version` in `plugin.json`
+and the repository-root marketplace entry synchronized and publish both
+manifests along with changed plugin files on the default branch.
+
+After installation, migration, or updating, start a new session or use
+`/restart`. Refresh any explicit `COPILOT_CUSTOM_INSTRUCTIONS_DIRS` path
+if the installed directory changed, preserving other configured directories,
+and confirm the rule with `copilot instruction list --json`.
 
 The library's own license still needs to be decided before publication. See
 [third-party notices](THIRD_PARTY_NOTICES.md).
@@ -91,5 +152,6 @@ revision simply because a `/latest/` URL points to it.
 ## Format sources
 
 - [Copilot plugins](https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/plugins-creating).
+- [Plugin marketplaces](https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/plugins-marketplace).
 - [CLI reference](https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-plugin-reference).
 - [Skills in the CLI](https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/add-skills).

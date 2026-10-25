@@ -1,0 +1,14 @@
+{
+  "name": "nautilus-trader-copilot",
+  "owner": {
+    "name": "ignamlrz"
+  },
+  "plugins": [
+    {
+      "name": "nautilus-trader-skills",
+      "description": "Backlog, vertical stories, and user-guided pair programming for NautilusTrader v2.",
+      "version": "0.1.0",
+      "source": "./plugin"
+    }
+  ]
+}
