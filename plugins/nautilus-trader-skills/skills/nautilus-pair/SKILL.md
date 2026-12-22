@@ -19,16 +19,24 @@ The user decides what and how; you research and write what is approved.
 
 | Task | Read before choosing APIs |
 | --- | --- |
-| Actor/strategy registration, data, and callbacks | [Actors and strategies](../../references/actors-strategies.md) |
-| Messaging between components (custom data, signal, Python topic) | [Messaging styles](../../references/messaging.md) |
-| Shared state, queries, and purging | [Cache](../../references/cache.md) |
-| Configuring components, engines, or nodes | [Configuration](../../references/configuration.md) |
-| Logging from components or configuring output | [Logging](../../references/logging.md) |
-| Backtest setup, data, matching, runs, and results | [Backtesting](../../references/backtesting.md) |
+| Actor/strategy registration, data, and callbacks | [Actors](../../references/concepts/actors.md), [callback queueing](../../references/concepts/callback_queueing.md) |
+| Strategy orders, commands, and config | [Strategies](../../references/concepts/strategies.md) |
+| Strategy behavior models (fill, fee, latency) | [Behavioral models](../../references/concepts/behavioral_models.md) |
+| Event sourcing and persistence | [Event sourcing](../../references/concepts/event_sourcing.md) |
+| Live trading, networking, adapters, and DST | [Live](../../references/concepts/live.md), [networking](../../references/concepts/networking.md), [adapters](../../references/concepts/adapters.md), [DST](../../references/concepts/dst.md) |
+| Accounts, portfolio, positions, and reports | [Accounting](../../references/concepts/accounting.md), [portfolio](../../references/concepts/portfolio.md), [positions](../../references/concepts/positions.md), [reports](../../references/concepts/reports.md) |
+| Options, greeks, synthetics, continuous futures, order book | [Options](../../references/concepts/options.md), [greeks](../../references/concepts/greeks.md), [synthetics](../../references/concepts/synthetics.md), [continuous futures](../../references/concepts/continuous_futures.md), [order book](../../references/concepts/order_book.md) |
+| Custom data, value types, visualization | [Custom data](../../references/concepts/custom_data.md), [value types](../../references/concepts/value_types.md), [visualization](../../references/concepts/visualization.md) |
+| Python or Rust entry points, overview | [Overview](../../references/concepts/overview.md), [Python](../../references/concepts/python.md), [Rust](../../references/concepts/rust.md) |
+| Messaging between components (custom data, signal, Python topic) | [Messaging styles](../../references/concepts/message_bus.md) |
+| Shared state, queries, and purging | [Cache](../../references/concepts/cache.md) |
+| Configuring components, engines, or nodes | [Configuration](../../references/concepts/configuration.md) |
+| Logging from components or configuring output | [Logging](../../references/concepts/logging.md) |
+| Backtest setup, data, matching, runs, and results | [Backtesting](../../references/concepts/backtesting/index.md) |
 | Dynamic orchestration | [Controllers](../../references/controllers.md) |
 | Calculation, warm-up, and reset | [Indicators](../../references/indicators.md) |
 | Native plugins | [Rust contract and limits](../../references/native-plugins.md) |
-| Other surface | [Architecture and source map](../../references/architecture.md) |
+| Other surface | [Architecture and source map](../../references/concepts/architecture.md) |
 
 There are no verified recipes for the entire platform. Do not replace a
 missing reference with model memory: research the symbol in the agreed revision

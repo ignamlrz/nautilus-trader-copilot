@@ -13,12 +13,13 @@ without permission. The test list is approved before tests are written; after
 that, one cycle is the default, not a complete unattended implementation.
 
 The references provide bounded, verifiable knowledge, not a guarantee of
-complete API coverage. [Architecture](references/architecture.md) guides
+complete API coverage. [Architecture](references/concepts/architecture.md) guides
 backlog/story, which also consult the
-[instrument index](references/instruments/README.md) when relevant; pair
+[instrument index](references/concepts/instruments/index.md) when relevant; pair
 consults testing, actors/strategies, messaging, cache, configuration, logging,
 backtesting, instrument types, controllers, indicators, and native plugin
-limits. No agents or separate technical skills are included.
+limits. The `nautilus-assistant` agent routes questions and workflows to these
+skills and answers from a table of all bundled references.
 
 ## Load without global installation
 
@@ -129,10 +130,10 @@ The library's own license still needs to be decided before publication. See
 
 ## Revision and dependencies
 
-Source: commit `224ed24dbc1e98f4779a93592a7c7c8e49fafd85`, declared version
-`2.0.0rc8`. The comparison wheel was built from the prior source commit
-`2aae16233e8a9420bfe34f47c95fab548f2be171`; it does not validate the current
-source revision.
+Source: release tag `v2.0.0rc11`, commit
+`94490f6e9c61db83253c19a082f45c4ab1079772`, declared version `2.0.0rc11`.
+Execution evidence uses the PyPI wheel `nautilus_trader==2.0.0rc11`
+(CPython 3.14, Linux x86_64) with a recorded SHA256.
 [Provenance, SHA256, and discrepancies](references/provenance.md).
 
 The skills do not require the `nautilus_trader/` checkout. Linked official

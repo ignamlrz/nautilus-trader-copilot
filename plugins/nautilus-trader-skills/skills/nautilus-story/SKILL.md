@@ -11,10 +11,10 @@ Work only on the story selected by the user. Do not select the next one.
 
 ## Required reading
 
-- [Architecture](../../references/architecture.md).
+- [Architecture](../../references/concepts/architecture.md).
 - [Revision and evidence](../../references/provenance.md).
 - [Procedure and format](references/workflow.md).
-- [Instrument types](../../references/instruments/README.md) when the
+- [Instrument types](../../references/concepts/instruments/index.md) when the
   selected story depends on a particular instrument or its constraints.
 
 Consult the technical reference listed in the architecture map only when a
