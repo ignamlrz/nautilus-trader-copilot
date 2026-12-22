@@ -3,6 +3,5 @@
   "name": "nautilus-trader-skills",
   "version": "0.2.0",
   "description": "Backlog, vertical stories, and user-guided pair programming for NautilusTrader v2.",
-  "keywords": ["nautilustrader", "python", "tdd", "pair-programming"],
-  "agents": "com.github.copilot/agents/"
+  "keywords": ["nautilustrader", "python", "tdd", "pair-programming"]
 }
