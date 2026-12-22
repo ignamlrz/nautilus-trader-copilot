@@ -8,15 +8,15 @@ Revision and results: [provenance](provenance.md), [validation](validation.md).
 
 `Controller` is imported from `nautilus_trader.trading`, but its Python
 implementation is in the **system** crate, not the trading config binding:
-[system/src/python/controller.rs](https://github.com/nautechsystems/nautilus_trader/blob/224ed24dbc1e98f4779a93592a7c7c8e49fafd85/crates/system/src/python/controller.rs#L33-L218).
+[system/src/python/controller.rs](https://github.com/nautechsystems/nautilus_trader/blob/94490f6e9c61db83253c19a082f45c4ab1079772/crates/system/src/python/controller.rs#L33-L218).
 It extends the data actor and supports Python subclasses.
 
 The component config can derive from `DataActorConfig`. For an importable
 configuration, use `ImportableControllerConfig`, available from
 `nautilus_trader.config`:
-[exports](https://github.com/nautechsystems/nautilus_trader/blob/224ed24dbc1e98f4779a93592a7c7c8e49fafd85/python/nautilus_trader/config/__init__.py#L50-L60).
+[exports](https://github.com/nautechsystems/nautilus_trader/blob/94490f6e9c61db83253c19a082f45c4ab1079772/python/nautilus_trader/config/__init__.py#L50-L60).
 Its constructor takes `controller_path`, `config_path`, and `config`:
-[binding](https://github.com/nautechsystems/nautilus_trader/blob/224ed24dbc1e98f4779a93592a7c7c8e49fafd85/crates/trading/src/python/controller.rs#L25-L40).
+[binding](https://github.com/nautechsystems/nautilus_trader/blob/94490f6e9c61db83253c19a082f45c4ab1079772/crates/trading/src/python/controller.rs#L25-L40).
 
 The trader is bound during registration. Do not call control methods before
 then; the binding returns an error if the trader does not exist or is no longer
@@ -31,8 +31,8 @@ available.
 | Start/stop/remove strategy | `start_strategy(strategy_id)`, `stop_strategy(strategy_id)`, `remove_strategy(strategy_id)` |
 
 The first two signatures and `remove_actor` were checked by introspection of
-the previous revision's wheel. The rest were verified in the binding; do not
-claim they were all executed. Do not change `start=True` unless the story's
+the `2.0.0rc11` wheel; the start/stop/remove operations in the table were also
+introspected there. Do not change `start=True` unless the story's
 behavior requires it. Returned IDs are runtime data, not invented names.
 
 ## Procedure and questions
@@ -49,7 +49,7 @@ means. Do not invent recovery or position-exit policies.
 
 ## Official testing patterns
 
-[test_backtest_engine_surface.py](https://github.com/nautechsystems/nautilus_trader/blob/224ed24dbc1e98f4779a93592a7c7c8e49fafd85/python/tests/unit/backtest/test_backtest_engine_surface.py#L619-L785):
+[test_backtest_engine_surface.py](https://github.com/nautechsystems/nautilus_trader/blob/94490f6e9c61db83253c19a082f45c4ab1079772/python/tests/unit/backtest/test_backtest_engine_surface.py#L621-L792):
 
 - `test_importable_controller_creates_strategy_on_start`: configures an
   importable controller in `BacktestEngineConfig`, runs the engine, and checks
@@ -59,12 +59,13 @@ means. Do not invent recovery or position-exit policies.
 - `test_importable_controller_drives_strategy_lifecycle`: create, start, stop,
   and remove through the actual controller path.
 
-All three were run with the previous revision's wheel. This does not
-demonstrate all errors, live operations, external integrations, or the current
-source revision.
+All three were run with the `2.0.0rc11` wheel. In rc11 the cited range also
+contains newer controller tests (string IDs, unsettable fields, start flag)
+that were not run. This does not demonstrate all errors, live operations, or
+external integrations.
 
 Fixtures are in
-[actor.py](https://github.com/nautechsystems/nautilus_trader/blob/224ed24dbc1e98f4779a93592a7c7c8e49fafd85/python/tests/unit/common/actor.py#L140-L374).
+[actor.py](https://github.com/nautechsystems/nautilus_trader/blob/94490f6e9c61db83253c19a082f45c4ab1079772/python/tests/unit/common/actor.py#L140-L374).
 Their `tests.unit.common.actor:...` paths only work upstream. In a consumer
 project, use that project's actual modules; do not copy those imports literally.
 

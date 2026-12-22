@@ -8,7 +8,7 @@ This reference examines EMA as bounded evidence, not all indicators.
 
 Import: `from nautilus_trader.indicators import ExponentialMovingAverage`.
 
-[Binding Python](https://github.com/nautechsystems/nautilus_trader/blob/224ed24dbc1e98f4779a93592a7c7c8e49fafd85/crates/indicators/src/python/average/ema.rs#L28-L120):
+[Binding Python](https://github.com/nautechsystems/nautilus_trader/blob/94490f6e9c61db83253c19a082f45c4ab1079772/crates/indicators/src/python/average/ema.rs#L28-L120):
 
 | Superficie | Forma |
 | --- | --- |
@@ -23,8 +23,8 @@ handlers by analogy with `Strategy.on_quote`: Python indicators retain the
 names in the table in this revision. The binding validates the precision of
 typed inputs.
 
-[EMA core](https://github.com/nautechsystems/nautilus_trader/blob/224ed24dbc1e98f4779a93592a7c7c8e49fafd85/crates/indicators/src/average/ema.rs)
-and [Python tests](https://github.com/nautechsystems/nautilus_trader/blob/224ed24dbc1e98f4779a93592a7c7c8e49fafd85/python/tests/unit/indicators/test_ema.py):
+[EMA core](https://github.com/nautechsystems/nautilus_trader/blob/94490f6e9c61db83253c19a082f45c4ab1079772/crates/indicators/src/average/ema.rs)
+and [Python tests](https://github.com/nautechsystems/nautilus_trader/blob/94490f6e9c61db83253c19a082f45c4ab1079772/python/tests/unit/indicators/test_ema.py):
 one input for period 10 does not imply initialization; the test expects a value
 of 0.0 before warm-up. For period 3 and inputs 1, 2, 3, the test expects 2.0.
 Reset returns a value of 0.0 and `initialized=False`. Do not replace this with
@@ -36,16 +36,20 @@ strategy. See [executed results](validation.md).
 ## Strategy integration
 
 `Strategy.register_indicator_for_bars(bar_type, indicator)` was verified by
-introspection. For quotes, the official test uses
-`register_indicator_for_quote_ticks` and `subscribe_quotes`:
-[test_bar_aggregation.py:179-216](https://github.com/nautechsystems/nautilus_trader/blob/224ed24dbc1e98f4779a93592a7c7c8e49fafd85/python/tests/unit/backtest/test_bar_aggregation.py#L179-L216).
+introspection. For quotes, rc11 renamed the registration method to
+`register_indicator_for_quotes` (the wheel exposes `register_indicator_for_bars`,
+`register_indicator_for_quotes`, and `register_indicator_for_trades`; the rc8
+name `register_indicator_for_quote_ticks` is absent). The official test uses it
+with `subscribe_quotes`:
+[test_bar_aggregation.py:179-216](https://github.com/nautechsystems/nautilus_trader/blob/94490f6e9c61db83253c19a082f45c4ab1079772/python/tests/unit/backtest/test_bar_aggregation.py#L179-L216).
+The indicator handlers themselves keep their names (`handle_quote_tick`, etc.).
 
 That test verifies that an EMA configured for LAST and fed with quotes does
 not abort and remains uninitialized. A completed backtest does not prove that
 the indicator received the expected price type.
 
 The delegation test for
-[Python-to-Rust handlers](https://github.com/nautechsystems/nautilus_trader/blob/224ed24dbc1e98f4779a93592a7c7c8e49fafd85/python/tests/unit/indicators/test_python_handlers.py)
+[Python-to-Rust handlers](https://github.com/nautechsystems/nautilus_trader/blob/94490f6e9c61db83253c19a082f45c4ab1079772/python/tests/unit/indicators/test_python_handlers.py)
 inspects source files: it is not a portable test when only the wheel is available.
 
 ## Questions and procedure

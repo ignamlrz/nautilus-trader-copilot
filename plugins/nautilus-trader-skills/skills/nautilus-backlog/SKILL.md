@@ -12,12 +12,12 @@ Invoking this skill does not authorize the story or pair phases.
 
 ## Required reading
 
-- [Architecture and limits](../../references/architecture.md): Python
+- [Architecture and limits](../../references/concepts/architecture.md): Python
   composition and public component boundaries; Rust is runtime context, not
   a default implementation choice.
 - [Revision and evidence](../../references/provenance.md): verify v2.
 - [Procedure and format](references/workflow.md): output for this phase.
-- [Instrument types](../../references/instruments/README.md) when the
+- [Instrument types](../../references/concepts/instruments/index.md) when the
   requested asset, contract, venue, or instrument precision is relevant.
 
 Do not load implementation references unless there is a specific feasibility
